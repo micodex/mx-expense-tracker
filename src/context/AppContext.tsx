@@ -12,7 +12,9 @@ interface AppContextType {
   setTransaction: React.Dispatch<React.SetStateAction<Transaction>>;
   transactions: Transaction[];
   setTransactions: React.Dispatch<React.SetStateAction<Transaction[]>>;
-
+  sidebarCollapsed: boolean;
+  toggleCollapsed: () => void;
+  toggleTheme: () => void;
   totals: {
     income: number;
     expense: number;
@@ -30,9 +32,13 @@ export const AppProvider = ({ children }: { children: React.ReactNode }) => {
     const saved = localStorage.getItem("sidebarOpen");
     return saved ? JSON.parse(saved) : true;
   });
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(true);
 
   const toggleSidebar = () => setSidebarOpen((prev: boolean) => !prev);
-
+  const toggleCollapsed = () => setSidebarCollapsed((prev) => !prev);
+  const toggleTheme = () => {
+    document.documentElement.classList.toggle("dark");
+  };
   // save sidebar state to local storage
   useEffect(() => {
     localStorage.setItem("sidebarOpen", JSON.stringify(sidebarOpen));
@@ -82,6 +88,9 @@ export const AppProvider = ({ children }: { children: React.ReactNode }) => {
         transactions,
         setTransactions,
         totals,
+        sidebarCollapsed,
+        toggleCollapsed,
+        toggleTheme,
       }}
     >
       {children}
