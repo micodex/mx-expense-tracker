@@ -9,7 +9,7 @@ interface Props {
   handleDelete: (id: number) => void;
   handleEdit: (
     event: React.MouseEvent<HTMLButtonElement>,
-    trans: Transaction
+    trans: Transaction,
   ) => void;
 }
 
@@ -20,14 +20,18 @@ const ExpenseItem = ({ transaction, handleDelete, handleEdit }: Props) => {
       key={transaction.id}
       className={`transaction
           flex justify-between items-center border-b-2
-        bg-white border-gray-200 hover:bg-gray-50 transition-border duration-60 p-4
+        border-gray-200 dark:border-gray-500 hover:bg-gray-50 dark:hover:bg-gray-900 transition-border duration-60 p-4
       `}
     >
       <div className="space-y-1">
         <h3 className="font-semibold">{transaction.name}</h3>
         <div className="flex items-center gap-3">
-          <span className="text-sm text-gray-600">{transaction.category}</span>
-          <span className="text-sm text-gray-600">{transaction.date}</span>
+          <span className="text-sm text-gray-600 dark:text-gray-400">
+            {transaction.category}
+          </span>
+          <span className="text-sm text-gray-600 dark:text-gray-400">
+            {transaction.date}
+          </span>
         </div>
       </div>
       <div className="flex items-center gap-2">
@@ -40,9 +44,11 @@ const ExpenseItem = ({ transaction, handleDelete, handleEdit }: Props) => {
             <FaArrowTrendDown />
           </div>
         )}
-        <div className="font-semibold text-gray-800 pr-2">
+        <div className="font-semibold text-gray-800 dark:text-gray-200 pr-2">
           {transaction.amount}{" "}
-          <span className="text-xs text-gray-700">تومان</span>
+          <span className="text-xs text-gray-700 dark:text-gray-300">
+            تومان
+          </span>
         </div>
         {/* edit button */}
         <button

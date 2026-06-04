@@ -51,7 +51,7 @@ export default function SideBar() {
   } = useApp();
   return (
     <aside
-      className={`fixed z-3 top-0 right-0 w-64 h-screen transform md:translate-x-0 transition-all shadow-md bg-white/70 dark:bg-stone-950/70 backdrop-blur-lg
+      className={`fixed z-3 top-0 right-0 w-64 h-screen transform md:translate-x-0 transition-all shadow-md bg-white/70 dark:bg-gray-900/70 backdrop-blur-lg
         ${sidebarOpen ? "translate-x-0" : "translate-x-full"} 
         ${sidebarCollapsed ? "md:w-16" : "md:w-64"} `}
     >
@@ -95,7 +95,7 @@ export default function SideBar() {
                       ? "bg-blue-500 dark:bg-blue-800 text-white  dark:text-white"
                       : ""
                   }
-                  hover:bg-gray-200 dark:hover:bg-indigo-950 hover:text-gray-800
+                  hover:bg-gray-200 dark:hover:bg-gray-950 hover:text-gray-800
                 `}
               >
                 <Icon size={22} />

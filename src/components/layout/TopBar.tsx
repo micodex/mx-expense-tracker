@@ -8,7 +8,7 @@ export default function TopBar() {
     <header
       className={`${
         sidebarCollapsed ? "md:pr-24" : "md:pr-70"
-      } z-2 fixed top-0 right-0 left-0 px-2 md:px-6 h-18 border-b border-gray-200 dark:border-gray-700 dark:bg-indigo-950 shadow transition-all flex items-center justify-between bg-white/50 backdrop-blur-lg `}
+      } z-2 fixed top-0 right-0 left-0 px-2 md:px-6 h-18 border-b border-gray-200 dark:border-gray-700 dark:bg-gray-900 shadow transition-all flex items-center justify-between bg-white/50 backdrop-blur-lg `}
     >
       <div className="flex items-center gap-2">
         <button

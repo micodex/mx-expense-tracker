@@ -34,8 +34,8 @@ export function TransactionForm({
       // Update existing transaction
       setTransactions((prev) =>
         prev.map((trans) =>
-          trans.id === transaction.id ? { ...transaction } : trans
-        )
+          trans.id === transaction.id ? { ...transaction } : trans,
+        ),
       );
 
       setIsEditing(false);
@@ -53,7 +53,7 @@ export function TransactionForm({
 
   //  ------ Handle input change ------
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
   ) => {
     const { name, value } = e.target;
     // console.log(name, "→ ", value);
@@ -70,11 +70,16 @@ export function TransactionForm({
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-xl shadow-slate-200 p-6">
-      <h2 className="text-xl font-semibold text-gray-800 mb-6">تراکنش جدید</h2>
+    <div className="bg-white dark:bg-gray-900 rounded-xl shadow-xl dark:shadow-none shadow-slate-200 py-6 px-4">
+      <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-6">
+        تراکنش جدید
+      </h2>
       <form className="space-y-4" onSubmit={handleSubmit}>
         <div>
-          <label className="block text-sm text-gray-700 mb-2" htmlFor="name">
+          <label
+            className="block text-sm text-gray-700 dark:text-gray-300 mb-2"
+            htmlFor="name"
+          >
             نام هزینه
           </label>
           <input
@@ -83,7 +88,7 @@ export function TransactionForm({
             value={transaction.name}
             onChange={handleChange}
             placeholder="سوپرمارکت"
-            className="w-full border-none outline-2 outline-gray-300 rounded-lg px-4 py-2 focus:outline-sky-300 "
+            className="w-full border-none outline-2 outline-gray-300 dark:outline-gray-600 rounded-lg px-4 py-2 focus:outline-sky-300 "
           />
         </div>
         <label className="block text-sm text-gray-700 mb-2">نوع</label>
@@ -91,7 +96,7 @@ export function TransactionForm({
           <button
             type="button"
             onClick={() => handleTypeChange("income")}
-            className="w-full text-md bg-gray-100 py-1 px-4 rounded-md text-gray-800 ring ring-gray-200 cursor-pointer hover:bg-gray-200 transition-colors duration-100"
+            className="w-full text-md bg-gray-100 dark:bg-gray-950 dark:text-gray-200 py-1 px-4 rounded-md text-gray-800 ring ring-gray-200  dark:ring-gray-600 cursor-pointer hover:bg-gray-200 transition-colors duration-100"
             style={{
               outline: transaction.type === "income" ? "2px solid #22c55e" : "",
               color: transaction.type === "income" ? "#22c55e" : "",
@@ -103,7 +108,7 @@ export function TransactionForm({
           <button
             type="button"
             onClick={() => handleTypeChange("expense")}
-            className="w-full text-md bg-gray-100 py-1 px-4 rounded-md text-gray-800 ring ring-gray-200 cursor-pointer hover:bg-gray-200 transition-colors duration-100"
+            className="w-full text-md bg-gray-100 dark:bg-gray-950 dark:text-gray-200 py-1 px-4 rounded-md text-gray-800 ring ring-gray-200  dark:ring-gray-600 cursor-pointer hover:bg-gray-200 transition-colors duration-100"
             style={{
               outline:
                 transaction.type === "expense" ? "2px solid #ef4444" : "",
@@ -115,7 +120,10 @@ export function TransactionForm({
           </button>
         </div>
         <div>
-          <label className="block text-sm text-gray-700 mb-2" htmlFor="amount">
+          <label
+            className="block text-sm text-gray-700 mb-2 dark:text-gray-300"
+            htmlFor="amount"
+          >
             مقدار <span className="text-xs">(تومان)</span>
           </label>
           <input
@@ -126,20 +134,25 @@ export function TransactionForm({
             placeholder="0.00"
             step="0.01"
             min="0"
-            className="w-full border-none outline-2 outline-gray-300 rounded-lg px-4 py-2 focus:outline-sky-300"
+            className="w-full border-none outline-2 outline-gray-300 dark:outline-gray-600 rounded-lg px-4 py-2 focus:outline-sky-300"
           />
         </div>
         <div>
-          <label className="block text-sm text-gray-700 mb-2" htmlFor="amount">
+          <label
+            className="block text-sm text-gray-700 dark:text-gray-300 mb-2"
+            htmlFor="amount"
+          >
             دسته
           </label>
           <select
-            className="w-full outline-2 outline-gray-300 rounded-lg px-4 py-2 focus:outline-sky-300"
+            className="w-full outline-2 outline-gray-300 rounded-lg px-4 py-2 focus:outline-sky-300 dark:outline-gray-600 dark:bg-gray-950"
             name="category"
             value={transaction.category}
             onChange={handleChange}
           >
-            <option value="">انتخاب دسته</option>
+            <option className="" value="">
+              انتخاب دسته
+            </option>
             {transaction.type === "expense"
               ? expenseCategories.map(({ label }) => (
                   <option key={label} value={label}>
@@ -154,11 +167,14 @@ export function TransactionForm({
           </select>
         </div>
         <div>
-          <label className="block text-sm text-gray-700 mb-2" htmlFor="date">
+          <label
+            className="block text-sm text-gray-700 dark:text-gray-300 mb-2"
+            htmlFor="date"
+          >
             تاریخ
           </label>
           <input
-            className="w-full outline-2 outline-gray-300 rounded-lg px-4 py-2 focus:outline-sky-300"
+            className="w-full outline-2 outline-gray-300 dark:outline-gray-600 rounded-lg px-4 py-2 focus:outline-sky-300"
             type="date"
             name="date"
             value={transaction.date}
@@ -169,7 +185,7 @@ export function TransactionForm({
         <div>
           <button
             type="submit"
-            className="w-full py-2 font-bold text-lg rounded-lg text-white bg-blue-500 cursor-pointer hover:bg-blue-600"
+            className="w-full py-2 font-bold text-lg rounded-lg text-white bg-blue-500 dark:bg-gray-500 cursor-pointer hover:bg-blue-600"
           >
             {isEditing ? "ویرایش" : "اضافه کن"}
           </button>
