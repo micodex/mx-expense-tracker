@@ -1,12 +1,12 @@
-## mx Expense Tracker 💴
+## mx Expense Tracker [ Deprecated! ] 💴
 
-اپلیکیشن تک‌صفحه‌ای برای ثبت و مدیریت تراکنش‌های مالی (درآمد/هزینه) با رابط کاربری فارسی و سبک. این پروژه با React + TypeScript + Vite و Tailwind CSS ساخته شده.
+اپلیکیشن تک‌صفحه‌ای برای ثبت و مدیریت تراکنش‌های مالی (درآمد/هزینه) با رابط کاربری فارسی و سبک. این پروژه با React + TypeScript + Vite و Tailwind CSS ساخته شده. ( این پروژه منسوخ شده )
 
 ---
 
 ![screenshot](src/assets/screenshot.jpg)
 
-### برای پیش‌نمایش کلیک کنید 👈 [پیش‌نمایش](https://micodex.github.io/mx-expense-tracker/)
+#### برای پیش‌نمایش کلیک کنید 👈 [Demo](https://micodex.github.io/mx-expense-tracker/)
 
 ## ✨ امکانات فعلی
 
@@ -114,7 +114,9 @@ src/
 
 ```css
 body {
-  font-family: Vazir FD, sans-serif;
+  font-family:
+    Vazir FD,
+    sans-serif;
 }
 ```
 
